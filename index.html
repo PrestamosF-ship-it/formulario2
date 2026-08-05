@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulá tu crédito - Préstamos Flash</title>
-  <link rel="stylesheet" href="styles.css?v=20260804-dark-checkbox-compacto" />
+  <link rel="stylesheet" href="styles.css?v=20260804-solo-semanales" />
 </head>
 <body class="sim-page">
   <div id="moneyRain" class="money-rain" aria-hidden="true"></div>
@@ -16,7 +16,7 @@
         <div>
           <span class="eyebrow">Préstamos Flash</span>
           <h1>Simulá tu crédito online</h1>
-          <p class="muted">Elegí el tipo de crédito, ingresá el monto, seleccioná el plazo y mirá en el momento cuánto sería tu cuota fija en pesos.</p>
+          <p class="muted">Ingresá el monto, seleccioná la cantidad de cuotas semanales y mirá en el momento cuánto sería tu cuota fija en pesos.</p>
         </div>
       </div>
     </header>
@@ -59,32 +59,6 @@
               <div id="weeklyResult" class="result-box"></div>
             </div>
 
-            <button class="accordion-btn" type="button" data-accordion="monthlyPanel">
-              <span>
-                <strong>Créditos desde $100.000</strong>
-                <small>Con devolución en cuotas mensuales</small>
-              </span>
-              <b>▾</b>
-            </button>
-
-            <div class="accordion-panel" id="monthlyPanel">
-              <div class="grid two">
-                <label class="field">
-                  <span>Monto solicitado</span>
-                  <input id="monthlyAmount" type="number" min="100000" step="10000" value="100000" inputmode="numeric" />
-                </label>
-                <label class="field">
-                  <span>Plazo de cuotas</span>
-                  <select id="monthlyPlan">
-                    <option value="monthly3">3 cuotas mensuales · 40% interés</option>
-                    <option value="monthly6">6 cuotas mensuales · 70% interés</option>
-                    <option value="monthly12">12 cuotas mensuales · 130% interés</option>
-                    <option value="monthly16">16 cuotas mensuales · 200% interés</option>
-                  </select>
-                </label>
-              </div>
-              <div id="monthlyResult" class="result-box"></div>
-            </div>
           </div>
         </section>
       </div>
@@ -144,6 +118,6 @@
     </section>
   </main>
 
-  <script src="simulador.js?v=20260804-dark-original"></script>
+  <script src="simulador.js?v=20260804-solo-semanales"></script>
 </body>
 </html>

@@ -3,11 +3,7 @@ const WHATSAPP_NUMBER = "5493405548936";
 const SIM_PLANS = {
   weekly2: { type: "semanal", min: 10000, label: "2 cuotas semanales", installments: 2, interest: 25, amountInput: "weeklyAmount", resultId: "weeklyResult" },
   weekly4: { type: "semanal", min: 10000, label: "4 cuotas semanales", installments: 4, interest: 40, amountInput: "weeklyAmount", resultId: "weeklyResult" },
-  weekly8: { type: "semanal", min: 10000, label: "8 cuotas semanales", installments: 8, interest: 60, amountInput: "weeklyAmount", resultId: "weeklyResult" },
-  monthly3: { type: "mensual", min: 100000, label: "3 cuotas mensuales", installments: 3, interest: 40, amountInput: "monthlyAmount", resultId: "monthlyResult" },
-  monthly6: { type: "mensual", min: 100000, label: "6 cuotas mensuales", installments: 6, interest: 70, amountInput: "monthlyAmount", resultId: "monthlyResult" },
-  monthly12: { type: "mensual", min: 100000, label: "12 cuotas mensuales", installments: 12, interest: 130, amountInput: "monthlyAmount", resultId: "monthlyResult" },
-  monthly16: { type: "mensual", min: 100000, label: "16 cuotas mensuales", installments: 16, interest: 200, amountInput: "monthlyAmount", resultId: "monthlyResult" }
+  weekly8: { type: "semanal", min: 10000, label: "8 cuotas semanales", installments: 8, interest: 60, amountInput: "weeklyAmount", resultId: "weeklyResult" }
 };
 
 let selectedPlanId = "weekly2";
@@ -44,22 +40,21 @@ function renderResult(planId) {
       <div><small>Monto solicitado</small><strong>${money(sim.amount)}</strong></div>
       <div><small>Interés</small><strong>${sim.interest}%</strong></div>
       <div><small>Total a devolver</small><strong>${money(sim.total)}</strong></div>
-      <div><small>Cuota fija</small><strong>${money(sim.installment)}</strong></div>
+      <div><small>Cuota fija semanal</small><strong>${money(sim.installment)}</strong></div>
     </div>
-    <div class="result-note">${sim.installments} cuotas ${sim.type === "semanal" ? "semanales" : "mensuales"} fijas de <b>${money(sim.installment)}</b>.</div>
+    <div class="result-note">${sim.installments} cuotas semanales fijas de <b>${money(sim.installment)}</b>.</div>
   `;
 }
 function renderAllResults() {
   renderResult(byId("weeklyPlan").value);
-  renderResult(byId("monthlyPlan").value);
   renderSelectedSummary();
 }
 function renderSelectedSummary() {
   const sim = calculatePlan(selectedPlanId);
   byId("selectedSummary").innerHTML = `
-    <span>Plan seleccionado</span>
+    <span>Plan semanal seleccionado</span>
     <strong>${sim.label} · ${sim.interest}% interés</strong>
-    <small>Solicitás ${money(sim.amount)} y devolvés ${money(sim.total)} en ${sim.installments} cuotas fijas de ${money(sim.installment)}.</small>
+    <small>Solicitás ${money(sim.amount)} y devolvés ${money(sim.total)} en ${sim.installments} cuotas semanales fijas de ${money(sim.installment)}.</small>
   `;
 }
 function activatePanel(panelId) {
@@ -72,7 +67,7 @@ function activatePanel(panelId) {
 
   panel.classList.add("open");
   button.classList.add("active");
-  selectedPlanId = panelId === "monthlyPanel" ? byId("monthlyPlan").value : byId("weeklyPlan").value;
+  selectedPlanId = byId("weeklyPlan").value;
   renderSelectedSummary();
 }
 function enforceMinimum(inputId, min) {
@@ -90,7 +85,7 @@ function buildWhatsappMessage() {
   const sim = calculatePlan(selectedPlanId);
   const workStatus = getCheckedWorkStatus();
 
-  return `Nueva solicitud de crédito - Préstamos Flash\n\n` +
+  return `Nueva solicitud de crédito semanal - Préstamos Flash\n\n` +
     `Datos del solicitante:\n` +
     `Nombre y apellido: ${textValue("fullName")}\n` +
     `DNI/CUIL: ${textValue("dniCuil")}\n` +
@@ -99,13 +94,12 @@ function buildWhatsappMessage() {
     `Garante: ${textValue("guarantor")}\n` +
     `Ingreso mensual aprox.: ${money(toNumber(byId("monthlyIncome").value))}\n` +
     `Situación laboral: ${workStatus.length ? workStatus.join(", ") : "No informado"}\n\n` +
-    `Simulación elegida:\n` +
-    `Tipo: Crédito ${sim.type}\n` +
+    `Simulación semanal elegida:\n` +
     `Monto solicitado: ${money(sim.amount)}\n` +
     `Plan: ${sim.label}\n` +
     `Interés: ${sim.interest}%\n` +
     `Total a devolver: ${money(sim.total)}\n` +
-    `Cuota fija: ${money(sim.installment)}`;
+    `Cuota fija semanal: ${money(sim.installment)}`;
 }
 function validateBeforeSend() {
   const requiredIds = ["fullName", "dniCuil", "address", "postalCode", "monthlyIncome"];
@@ -140,7 +134,7 @@ function buildMoneyRain() {
     drop.style.animationDuration = `${18 + Math.random() * 24}s`;
     drop.style.animationDelay = `${Math.random() * -36}s`;
     drop.style.fontSize = `${11 + Math.random() * 12}px`;
-    drop.style.opacity = `${0.07 + Math.random() * 0.13}`;
+    drop.style.opacity = `${0.24 + Math.random() * 0.26}`;
     fragment.appendChild(drop);
   }
   rain.appendChild(fragment);
@@ -156,20 +150,16 @@ function initSimulator() {
     selectedPlanId = event.target.value;
     renderAllResults();
   });
-  byId("monthlyPlan").addEventListener("change", event => {
-    selectedPlanId = event.target.value;
-    renderAllResults();
-  });
 
   byId("weeklyAmount").addEventListener("input", renderAllResults);
-  byId("monthlyAmount").addEventListener("input", renderAllResults);
-  byId("weeklyAmount").addEventListener("blur", () => { enforceMinimum("weeklyAmount", 10000); renderAllResults(); });
-  byId("monthlyAmount").addEventListener("blur", () => { enforceMinimum("monthlyAmount", 100000); renderAllResults(); });
+  byId("weeklyAmount").addEventListener("blur", () => {
+    enforceMinimum("weeklyAmount", 10000);
+    renderAllResults();
+  });
 
   byId("creditForm").addEventListener("submit", event => {
     event.preventDefault();
     enforceMinimum("weeklyAmount", 10000);
-    enforceMinimum("monthlyAmount", 100000);
     renderAllResults();
     if (!validateBeforeSend()) return;
     openWhatsapp(buildWhatsappMessage());

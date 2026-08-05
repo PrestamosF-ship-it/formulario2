@@ -28,10 +28,12 @@ a{text-decoration:none;color:inherit}
 .money-drop{
   position:absolute;
   top:-10vh;
-  color:rgba(95,255,220,.18);
+  color:rgba(142,245,235,.62);
   font-weight:900;
   animation:moneyFall linear infinite;
-  text-shadow:0 0 18px rgba(36,216,201,.18);
+  text-shadow:
+    0 0 14px rgba(36,216,201,.48),
+    0 0 28px rgba(36,216,201,.22);
 }
 @keyframes moneyFall{0%{transform:translate3d(0,-12vh,0) rotate(0deg)}100%{transform:translate3d(28px,112vh,0) rotate(180deg)}}
 .shell{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:26px 0 42px;position:relative;z-index:1}
