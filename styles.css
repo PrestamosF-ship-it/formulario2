@@ -150,3 +150,68 @@ select option{background:#102536;color:#f4fbff}
 .card{
   background:linear-gradient(155deg,rgba(18,43,59,.88),rgba(7,19,29,.91));
 }
+
+/* Casillas compactas para situación laboral */
+.work-box {
+  padding: 12px 14px;
+}
+
+.check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.checkline {
+  display: inline-flex;
+  width: auto;
+  min-height: 22px;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #eaf5f9;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.checkline input[type="checkbox"] {
+  appearance: auto;
+  -webkit-appearance: checkbox;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  flex: 0 0 15px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkline input[type="checkbox"]:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+@media(max-width:760px) {
+  .check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 16px;
+  }
+
+  .checkline {
+    font-size: 13px;
+  }
+}
+
