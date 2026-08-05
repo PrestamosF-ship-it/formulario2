@@ -1,0 +1,24 @@
+FORMULARIO ORIGINAL EN VERSIÓN OSCURA
+
+Este respaldo conserva exactamente:
+- la estructura original;
+- los campos originales;
+- el simulador original;
+- los cálculos originales;
+- el envío por WhatsApp;
+- los signos $ animados.
+
+Solo se modificaron los colores.
+
+PARA SUBIR A GITHUB
+1. Descomprimí el ZIP.
+2. En el repositorio formulario2, reemplazá:
+   - index.html
+   - styles.css
+   - simulador.js
+   - carpeta assets
+   - .nojekyll
+3. Hacé Commit changes.
+4. Abrí la página con Ctrl + F5 o en modo incógnito.
+
+No hace falta subir LEEME.txt.
